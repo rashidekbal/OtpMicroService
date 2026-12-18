@@ -97,7 +97,7 @@ const response = await fetch("http://localhost:8000/api/v1/otp/sendOtp?apiKey=yo
 });
 
 const data = await response.json();
-console.log(data); // { statusCode: 200, message: "success", success: true }
+console.log(data); // { status: 200, message: "success" }
 ```
 
 ### 2. Verify OTP
@@ -128,9 +128,9 @@ const response = await fetch("http://localhost:8000/api/v1/otp/verify?apiKey=you
 
 const data = await response.json();
 
-if (data.statusCode === 200) {
-  console.log("OTP was correct!"); // { statusCode: 200, message: true, success: true }
+if (data.status === 200) {
+  console.log("OTP was correct!"); // { status: 200, message: true }
 } else {
-  console.log("OTP is invalid or expired."); // { statusCode: 401, message: false, success: false }
+  console.log("OTP is invalid or expired."); // { status: 401, message: false }
 }
 ```
